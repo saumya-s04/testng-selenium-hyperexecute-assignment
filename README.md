@@ -145,9 +145,16 @@ HyperExecute displayed:
 
 ```text
 x [2]  "Test_1" (1m6s)
-x [2]  {retry 1} "Test_1" (53s)```
+x [2]  {retry 1} "Test_1" (53s)
+```
 
 The `{retry 1}` entry confirms that HyperExecute automatically retried the failed test.
+
+## Task 3 Job Evidence
+
+HyperExecute Job:
+
+https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=abe2d534-c922-4ad5-9e26-408c671100a1
 
 ## Final Result
 
