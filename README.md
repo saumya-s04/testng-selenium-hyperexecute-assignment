@@ -1,11 +1,16 @@
 # HyperExecute Assignment Submission
 
-## Task 1: HyperExecute Autosplit Test Execution
+This repository contains my completed HyperExecute assignment covering four tasks.
 
-### Objective
+---
+
+# Task 1: HyperExecute Autosplit Test Execution
+
+## Objective
+
 Configured and executed the TestNG Selenium sample project on HyperExecute using Windows 11, autosplit, and concurrency.
 
-### Configuration
+## Configuration
 
 - Platform: Windows 11
 - Runtime: Java 11
@@ -14,7 +19,40 @@ Configured and executed the TestNG Selenium sample project on HyperExecute using
 - Maven dependency resolution: Enabled
 - Retry on failure: Enabled
 
-### Result
+## YAML
+
+```yaml
+version: 0.1
+runson: win11
+
+autosplit: true
+concurrency: 4
+
+runtime:
+  language: java
+  version: 11
+
+cacheKey: '{{ checksum "pom.xml" }}'
+cacheDirectories:
+  - .m2
+
+pre:
+  - mvn dependency:resolve
+
+testDiscovery:
+  type: raw
+  mode: remote
+  command: grep 'test name' xml/testng_win11.xml | awk '{print$2}' | sed 's/name=//g' | sed 's/\x3e//g'
+
+testRunnerCommand: mvn test -Dplatname=win11 -DselectedTests=$test
+
+retryOnFailure: true
+maxRetries: 1
+
+jobLabel: [selenium-testng, win11, v1, autosplit]
+```
+
+## Result
 
 The HyperExecute job completed successfully.
 
@@ -23,22 +61,21 @@ The HyperExecute job completed successfully.
 - Test execution: 100% passed
 - Failed tasks: 0
 
-### Evidence
+## Evidence
 
-Successful Task 1 Job Link:
+Successful Task 1 Job:
 
-PASTE YOUR SUCCESSFUL TASK 1 JOB LINK HERE
-
+https://hyperexecute.lambdatest.com/hyperexecute/task?jobId=30f56817-3b71-490c-a36e-698e8d1ddd4b
 
 ---
 
-## Task 2: Environment Variables
+# Task 2: Environment Variables
 
-### Objective
+## Objective
 
-Defined an environment variable in the HyperExecute YAML and accessed the same variable from the pre-step and Java test.
+Defined a custom environment variable in the HyperExecute YAML and accessed the same variable from both the pre-step and Java test case.
 
-### YAML
+## YAML
 
 ```yaml
 env:
@@ -47,125 +84,255 @@ env:
 pre:
   - mvn dependency:resolve
   - echo ENVIRONMENT=%ENVIRONMENT%
-
-# Run Selenium Tests with TestNG on HyperExecute by TestMu AI (Formerly LambdaTest)
-
-<p align="center">
-  <a href="https://www.testmuai.com/"><img src="https://img.shields.io/badge/MADE%20BY%20TestMu%20AI-000000.svg?style=for-the-badge&labelColor=000" alt="Made by TestMu AI"></a>
-  <a href="https://search.maven.org/artifact/org.testng/testng"><img src="https://img.shields.io/maven-central/v/org.testng/testng.svg?style=for-the-badge&labelColor=000000" alt="TestNG version"></a>
-  <a href="https://community.testmuai.com/"><img src="https://img.shields.io/badge/Join%20the%20community-blueviolet.svg?style=for-the-badge&labelColor=000000" alt="Community"></a>
-</p>
-
-## Getting Started
-
-[TestMu AI](https://www.testmuai.com/) (Formerly LambdaTest) is the world's first full-stack AI Agentic Quality Engineering platform that empowers teams to test intelligently, smarter, and ship faster. Built for scale, it offers a full-stack testing cloud with 10K+ real devices and 3,000+ browsers. With AI-native test management, MCP servers, and agent-based automation, TestMu AI supports Selenium, Appium, Playwright, and all major frameworks. 
-
-With TestMu AI (Formerly LambdaTest), you can run Java TestNG Selenium tests at scale using HyperExecute smart test orchestration. This sample shows how to configure Java + TestNG with HyperExecute to run on the TestMu AI cloud.
-
-- [Sign up on TestMu AI](https://www.testmuai.com/register/) (Formerly LambdaTest).
-- Follow the [TestMu AI Documentation](https://www.testmuai.com/support/docs/) for the full setup walkthrough.
-
-### Prerequisites
-
-- Java JDK 11 or higher, Maven (latest stable). Download the HyperExecute CLI from https://downloads.lambdatest.com/hyperexecute/
-- A TestMu AI (Formerly LambdaTest) account with your username and access key
-
-### Setup
-
-Clone and install dependencies:
-
-```bash
-git clone https://github.com/LambdaTest/testng-selenium-hyperexecute-sample && cd testng-selenium-hyperexecute-sample
-mvn -Dmaven.test.skip=true clean install
 ```
 
-Set your credentials as environment variables.
+## Java Test Code
 
-**macOS / Linux:**
+In `src/test/java/Test1.java`:
 
-```bash
-export LT_USERNAME="YOUR_USERNAME"
-export LT_ACCESS_KEY="YOUR_ACCESS_KEY"
-export LT_TUNNEL="YOUR_TUNNEL_NAME"
+```java
+String environment = System.getenv("ENVIRONMENT");
+System.out.println("ENVIRONMENT from test: " + environment);
 ```
 
-**Windows:**
+## Pre-Step Evidence
 
-```bash
-set LT_USERNAME="YOUR_USERNAME"
-set LT_ACCESS_KEY="YOUR_ACCESS_KEY"
-set LT_TUNNEL="YOUR_TUNNEL_NAME"
+```text
+******************* echo ENVIRONMENT=%ENVIRONMENT% *******************
+ENVIRONMENT=staging
 ```
 
-### Run tests
+## Test Execution Evidence
 
-On Windows:
-
-```bash
-./hyperexecute --config yaml/win/testng_hyperexecute_autosplit_sample.yaml --force-clean-artifacts --download-artifacts
+```text
+ENVIRONMENT from test: staging
 ```
 
-On Linux:
+This confirms that the same environment variable was available during both the HyperExecute pre-step and Java test execution.
 
-```bash
-./hyperexecute --config yaml/linux/testng_hyperexecute_autosplit_sample.yaml --force-clean-artifacts --download-artifacts
+---
+
+# Task 3: Force a Failure and Configure Retries
+
+## Objective
+
+Added an intentional hard assertion failure and configured HyperExecute to retry the failed test automatically.
+
+## Intentional Failure
+
+In `src/test/java/Test1.java`:
+
+```java
+org.testng.Assert.fail(
+    "Intentional failure for Task 3 - retry demonstration"
+);
 ```
 
-View results on your TestMu AI dashboard.
+This is a deterministic failure and is not random or flaky.
 
-### Local testing with TestMu AI Tunnel
+## Retry Configuration
 
-To test locally hosted apps, set up the TestMu AI tunnel. OS-specific guides:
-
-- [Local Testing on Windows](https://www.testmuai.com/support/docs/local-testing-for-windows/)
-- [Local Testing on macOS](https://www.testmuai.com/support/docs/local-testing-for-macos/)
-- [Local Testing on Linux](https://www.testmuai.com/support/docs/local-testing-for-linux/)
-
-Add the following to your capabilities:
+In `hyperexecute_task1.yaml`:
 
 ```yaml
-tunnel: true
+retryOnFailure: true
+maxRetries: 1
 ```
 
-## Contributions
+## Evidence of Retry
 
-Contributions are welcome. Open an issue to discuss your idea before submitting a pull request. When reporting bugs, include your Java version, OS, and TestNG version.
+HyperExecute displayed:
 
-## TestMu AI (Formerly LambdaTest) Community
+```text
+x [2]  "Test_1" (1m6s)
+x [2]  {retry 1} "Test_1" (53s)```
 
-Connect with testers and developers in the [TestMu AI Community](https://community.testmuai.com/). Ask questions, share what you are building, and discuss best practices in test automation and DevOps.
-  
-## TestMu AI (Formerly LambdaTest) Certifications
+The `{retry 1}` entry confirms that HyperExecute automatically retried the failed test.
 
-Earn free [TestMu AI Certifications](https://www.testmuai.com/certifications/) for testers, developers, and QA engineers. Validate your skills in Selenium, Cypress, Playwright, Appium, Espresso and more. Industry-recognized, shareable on LinkedIn, and built by practitioners, not marketers.
+## Final Result
 
-## Learning Resources by TestMu AI (Formerly LambdaTest)
+The test failed again because the failure was intentionally hard-coded:
 
-Learn modern testing through tutorials, guides, videos, and weekly updates:
+```text
+FAILED
 
-* [TestMu AI Blog](https://www.testmuai.com/blog/)
-* [TestMu AI Learning Hub](https://www.testmuai.com/learning-hub/)
-* [TestMu AI on YouTube](https://www.youtube.com/@TestMuAI)
-* [TestMu AI Newsletter](https://www.testmuai.com/newsletter/)
-  
-## LambdaTest is Now TestMu AI
+Pass test stage percentage: 75.00%
+Failed test stage percentage: 25.00%
+Failed Tasks: 1
+```
 
-On **January 12, 2026**, [LambdaTest evolved to TestMu AI](https://www.testmuai.com/lambdatest-is-now-testmuai/), the world's first fully autonomous **Agentic AI Quality Engineering Platform**.
+This is expected for this task. The important requirement was to demonstrate that the retry actually happened.
 
-Same team. Same infrastructure. Same customer accounts. All existing LambdaTest logins, scripts, capabilities, and integrations continue to work without change.
+---
 
-👉 Find the new home for [LambdaTest](https://www.testmuai.com).
+# Task 4: Linux/Unix Basics
 
-### How LambdaTest Evolved into TestMu AI
+A sample file named `sample.log` was created for the command-line exercises.
 
-In 2017, we launched LambdaTest with a simple mission: make testing fast, reliable, and accessible. As LambdaTest grew, we expanded into Test Intelligence, Visual Regression Testing, Accessibility Testing, API Testing, and Performance Testing, covering the full depth of the testing lifecycle.
+## Sample Input
 
-As software development entered the AI era, testing had to evolve, too. We rebuilt the architecture to be AI-native from the ground up, with autonomous agents that **plan, author, execute, analyze, and optimize tests** while keeping humans in the loop. The platform integrates with your repos, CI, IDEs, and terminals, continuously learning from every code change and development signal.
+```text
+INFO Test_1 PASSED
+ERROR Test_2 FAILED
+INFO Test_3 PASSED
+FAIL Test_4 FAILED
+ERROR Test_5 FAILED
+```
 
-That evolution earned a new name: **TestMu AI**, built for an AI-first future of quality engineering. TestMu is not a new name for us. It is the name of our annual community conference, which has brought together 100,000+ quality engineers to discuss how AI would reshape testing, long before that became an industry norm. 
+## 1. grep
 
-What started as a high-performance cloud testing platform has transformed into an AI-native, multi-agent system powering a connected, end-to-end quality layer. That evolution defined a new identity: LambdaTest evolved into TestMu AI, built for an AI-first future of quality engineering.
+### Command
 
-## Support
+```bash
+grep -E 'FAIL|ERROR' sample.log
+```
 
-Got a question? Email [support@testmuai.com](mailto:support@testmuai.com) or chat with us 24x7 from our chat portal.
+### Explanation
+
+Finds all lines containing either `FAIL` or `ERROR`.
+
+### Output
+
+```text
+ERROR Test_2 FAILED
+FAIL Test_4 FAILED
+ERROR Test_5 FAILED
+```
+
+---
+
+## 2. awk
+
+### Command
+
+```bash
+awk '{print $2}' sample.log
+```
+
+### Explanation
+
+Extracts and prints the second space-delimited column from every line.
+
+### Output
+
+```text
+Test_1
+Test_2
+Test_3
+Test_4
+Test_5
+```
+
+---
+
+## 3. sed
+
+### Input
+
+```text
+Environment is staging
+```
+
+### Command
+
+```bash
+sed -i 's/staging/production/g' environment.txt
+```
+
+### Explanation
+
+Replaces every occurrence of `staging` with `production`.
+
+### Output
+
+```text
+Environment is production
+```
+
+---
+
+## 4. Pipe: grep + awk
+
+### Command
+
+```bash
+grep -E 'FAIL|ERROR' sample.log | awk '{print $2}'
+```
+
+### Explanation
+
+First filters the log for `FAIL` or `ERROR`, then extracts the second column from the matching lines.
+
+### Output
+
+```text
+Test_2
+Test_4
+Test_5
+```
+
+---
+
+# Files Included
+
+| File | Purpose |
+|---|---|
+| `hyperexecute_task1.yaml` | HyperExecute configuration |
+| `src/test/java/Test1.java` | Environment variable access and intentional failure |
+| `xml/testng_win11.xml` | TestNG configuration |
+| `sample.log` | Sample log for Task 4 |
+| `environment.txt` | sed find-and-replace example |
+| `assignment.txt` | Assignment reference |
+| `README.md` | Assignment documentation |
+
+---
+
+# Key HyperExecute Concepts Demonstrated
+
+## Autosplit
+
+Autosplit distributes discovered tests across multiple execution tasks for parallel execution.
+
+## Concurrency
+
+```yaml
+concurrency: 4
+```
+
+Allows multiple execution tasks to run concurrently.
+
+## Environment Variables
+
+The YAML variable can be accessed from Java using:
+
+```java
+System.getenv("ENVIRONMENT");
+```
+
+## Retry
+
+```yaml
+retryOnFailure: true
+maxRetries: 1
+```
+
+Automatically retries a failed test once.
+
+## Test Discovery
+
+The discovery command identifies the TestNG tests before execution.
+
+## Logs
+
+HyperExecute logs were used to verify successful execution, environment-variable output, intentional failure, and retry behavior.
+
+---
+
+# Conclusion
+
+All four assignment tasks were implemented and demonstrated.
+
+- Task 1 demonstrates HyperExecute autosplit and parallel execution.
+- Task 2 demonstrates environment-variable propagation from YAML to Java.
+- Task 3 demonstrates automatic retry using a deterministic failure.
+- Task 4 demonstrates practical `grep`, `awk`, `sed`, and pipe usage.
