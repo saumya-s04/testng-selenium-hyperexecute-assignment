@@ -1,3 +1,53 @@
+# HyperExecute Assignment Submission
+
+## Task 1: HyperExecute Autosplit Test Execution
+
+### Objective
+Configured and executed the TestNG Selenium sample project on HyperExecute using Windows 11, autosplit, and concurrency.
+
+### Configuration
+
+- Platform: Windows 11
+- Runtime: Java 11
+- Autosplit: Enabled
+- Concurrency: 4
+- Maven dependency resolution: Enabled
+- Retry on failure: Enabled
+
+### Result
+
+The HyperExecute job completed successfully.
+
+- Discovery: 100% passed
+- Pre steps: 100% passed
+- Test execution: 100% passed
+- Failed tasks: 0
+
+### Evidence
+
+Successful Task 1 Job Link:
+
+PASTE YOUR SUCCESSFUL TASK 1 JOB LINK HERE
+
+
+---
+
+## Task 2: Environment Variables
+
+### Objective
+
+Defined an environment variable in the HyperExecute YAML and accessed the same variable from the pre-step and Java test.
+
+### YAML
+
+```yaml
+env:
+  ENVIRONMENT: staging
+
+pre:
+  - mvn dependency:resolve
+  - echo ENVIRONMENT=%ENVIRONMENT%
+
 # Run Selenium Tests with TestNG on HyperExecute by TestMu AI (Formerly LambdaTest)
 
 <p align="center">

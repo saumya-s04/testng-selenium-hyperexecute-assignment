@@ -98,9 +98,14 @@ public class Test1 {
         System.out.println("Started session");
     }
 
-    @Test(description = "To Do App on React App")
-    public void test1_element_addition_1() throws InterruptedException {
-        extent.attachReporter(json, spark);
+   @Test(description = "To Do App on React App")
+public void test1_element_addition_1() throws InterruptedException {
+
+    String environment = System.getenv("ENVIRONMENT");
+    System.out.println("ENVIRONMENT from test: " + environment);
+org.testng.Assert.fail("Intentional failure for Task 3 - retry demonstration");
+
+    extent.attachReporter(json, spark);
         ExtentTest test1 = extent.createTest("demo application test 1-1", "To Do App test 1");
 
         driver.get(testURL);
